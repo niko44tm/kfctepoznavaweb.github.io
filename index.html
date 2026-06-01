@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KFC те познава</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #111;
+      background-image: radial-gradient(circle at top left, #ffffff 0%, #f2f2f2 100%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 430px;
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      position: relative;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #e4002b 0%, #b00020 100%);
+      padding: 40px 28px 90px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before,
+    .header::after {
+      content: '';
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+    }
+
+    .header::before {
+      top: -80px;
+      right: -40px;
+    }
+
+    .header::after {
+      bottom: -120px;
+      left: -60px;
+    }
+
+    .content {
+      display: none;
+      margin-top: -60px;
+      position: relative;
+      z-index: 2;
+      padding: 0 22px 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+    }
+
+    .logo {
+      text-align: center;
+      font-size: 54px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 34px;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 12px;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: rgba(255,255,255,0.92);
+      line-height: 1.5;
+      font-size: 15px;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    .question {
+      display: none;
+      animation: fade 0.35s ease;
+    }
+
+    .question.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .question h2 {
+      font-size: 26px;
+      line-height: 1.3;
+      margin-bottom: 22px;
+      color: #111;
+      font-weight: 800;
+    }
+
+    .answers {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    button {
+      border: none;
+      padding: 18px;
+      border-radius: 20px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+      font-family: inherit;
+    }
+
+    .answers button {
+      background: #fafafa;
+      border: 2px solid #efefef;
+      color: #111;
+      text-align: left;
+    }
+
+    .answers button:hover {
+      background: #e4002b;
+      color: white;
+      border-color: #e4002b;
+      transform: translateY(-2px);
+    }
+
+    .main-btn {
+      width: 100%;
+      background: #111;
+      color: white;
+      font-size: 17px;
+      padding: 18px;
+      border-radius: 18px;
+      margin-top: 12px;
+    }
+
+    .main-btn:hover {
+      background: #e4002b;
+    }
+
+    .progress {
+      width: 100%;
+      height: 12px;
+      background: #efefef;
+      border-radius: 999px;
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+
+    .bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #e4002b, #ff3355);
+      border-radius: 999px;
+      transition: 0.35s ease;
+    }
+
+    .result {
+      display: none;
+      text-align: center;
+      animation: fade 0.4s ease;
+    }
+
+    .result.active {
+      display: block;
+    }
+
+    .result h2 {
+      font-size: 34px;
+      line-height: 1.1;
+      margin-bottom: 12px;
+      color: #111;
+      font-weight: 900;
+    }
+
+    .menu {
+      font-size: 22px;
+      font-weight: 800;
+      color: #e4002b;
+      margin-bottom: 18px;
+    }
+
+    .description {
+      line-height: 1.7;
+      color: #555;
+      margin-bottom: 26px;
+      font-size: 15px;
+    }
+
+    .share {
+      width: 100%;
+      background: #e4002b;
+      color: white;
+      margin-bottom: 12px;
+    }
+
+    .share:hover {
+      background: #b00020;
+    }
+
+    .restart {
+      width: 100%;
+      background: #111;
+      color: white;
+    }
+
+    .restart:hover {
+      background: #333;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(228,0,43,0.1);
+      color: #e4002b;
+      padding: 10px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+    }
+
+.logo img {
+  width: 90px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+    .kfc-stripes {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 90px;
+      height: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        white,
+        white 12px,
+        #e4002b 12px,
+        #e4002b 24px
+      );
+      opacity: 0.08;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="kfc-stripes"></div>
+
+    <div class="header">
+
+      <div id="intro">
+        <div class="logo">
+  <img src="https://1000logos.net/wp-content/uploads/2017/03/Kfc_logo.png" alt="KFC Logo">
+</div>
+
+        <h1>KFC ТЕ ПОЗНАВА</h1>
+
+        <p class="subtitle">
+          Отговори на няколко въпроса и ще познаем твоето KFC настроение 👀
+        </p>
+
+        <button class="main-btn" onclick="startQuiz()">
+          🍗 Започни теста
+        </button>
+      </div>
+
+    </div>
+
+    <div class="content">
+
+      <div class="card">
+
+        <div id="quiz" style="display:none;">
+
+          <div class="progress">
+            <div class="bar" id="bar"></div>
+          </div>
+
+          <div class="question active" data-step="1">
+            <h2>Афтър в Студентски или спокойна вечер вкъщи?</h2>
+
+            <div class="answers">
+              <button onclick="answer('party')">
+                🎉 Афтър в Студентски
+              </button>
+
+              <button onclick="answer('chill')">
+                🛋️ Спокойна вечер вкъщи
+              </button>
+            </div>
+          </div>
+
+          <div class="question" data-step="2">
+            <h2>Viber или Instagram DM?</h2>
+
+            <div class="answers">
+              <button onclick="answer('classic')">
+                💜 Viber
+              </button>
+
+              <button onclick="answer('party')">
+                📲 Instagram DM
+              </button>
+            </div>
+          </div>
+
+          <div class="question" data-step="3">
+            <h2>Айрян или боза?</h2>
+
+            <div class="answers">
+              <button onclick="answer('chill')">
+                🥛 Айрян
+              </button>
+
+              <button onclick="answer('spicy')">
+                🍯 Боза
+              </button>
+            </div>
+          </div>
+
+          <div class="question" data-step="4">
+            <h2>Колко люто?</h2>
+
+            <div class="answers">
+              <button onclick="answer('mild')">
+                🙂 Малко
+              </button>
+
+              <button onclick="answer('spicy')">
+                🌶️ Баба ще се притесни
+              </button>
+            </div>
+          </div>
+
+          <div class="question" data-step="5">
+            <h2>След парти?</h2>
+
+            <div class="answers">
+              <button onclick="answer('late')">
+                🍗 KFC в 2 сутринта
+              </button>
+
+              <button onclick="answer('sleep')">
+                😴 Директно вкъщи
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="result" id="result">
+
+          <div class="tag">
+            ТВОЯТ KFC ПРОФИЛ
+          </div>
+
+          <h2 id="resultTitle"></h2>
+
+          <div class="menu" id="resultMenu"></div>
+
+          <p class="description" id="resultText"></p>
+
+          <button class="share">
+            📲 Сподели в Story
+          </button>
+
+          <button class="restart" onclick="restartQuiz()">
+            ↺ Играй пак
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    let current = 0;
+
+    let score = {
+      spicy: 0,
+      party: 0,
+      chill: 0,
+      classic: 0
+    };
+
+    const questions = document.querySelectorAll('.question');
+
+    function startQuiz() {
+      document.getElementById('intro').style.display = 'none';
+
+      document.querySelector('.content').style.display = 'block';
+
+      document.getElementById('quiz').style.display = 'block';
+
+      updateBar();
+    }
+
+    function answer(type) {
+
+      if (
+        type === 'spicy' ||
+        type === 'party' ||
+        type === 'greedy' ||
+        type === 'late'
+      ) {
+        score.party += 1;
+      }
+
+      if (
+        type === 'chill' ||
+        type === 'share' ||
+        type === 'sleep'
+      ) {
+        score.chill += 1;
+      }
+
+      if (
+        type === 'classic' ||
+        type === 'mild'
+      ) {
+        score.classic += 1;
+      }
+
+      if (type === 'sweet') {
+        score.spicy += 1;
+      }
+
+      questions[current].classList.remove('active');
+
+      current++;
+
+      if (current < questions.length) {
+
+        questions[current].classList.add('active');
+
+        updateBar();
+
+      } else {
+
+        showResult();
+
+      }
+    }
+
+    function updateBar() {
+
+      const progress = (current / questions.length) * 100;
+
+      document.getElementById('bar').style.width = progress + '%';
+
+    }
+
+    function showResult() {
+
+      document.getElementById('quiz').style.display = 'none';
+
+      document.getElementById('result').classList.add('active');
+
+      let title = '';
+      let menu = '';
+      let text = '';
+
+      if (score.party >= 3) {
+
+        title = 'Balkan Spicy Energy 🌶️';
+
+        menu = 'МЕНЮ 8 ПИКАНТНИ КРИЛЦА + КОФА 11:11';
+
+        text = 'Ти си човекът, който казва "само едно хапване" и поръчва половината меню. Лютото е твоят баланс между удоволствие и леко предизвикателство.';
+
+      } else if (score.chill >= 3) {
+
+        title = 'Black Sea Chill Bucket 🌊';
+
+        menu = 'РОКЕР ФРЕШ МЕНЮ ЗА ДВАМА + КАРТОФИ УЕДЖИС 2 БРОЯ ЕКСТРА';
+
+        text = 'Спокоен вайб, добра храна и приятели. Твоето KFC настроение е като лятна вечер край морето.';
+
+      } else {
+
+        title = 'Late Night Combo 🌃';
+
+        menu = 'ЧИКЪН БОКС МЕНЮ + 5 ЧУРОС С 2 ДИПА';
+
+        text = 'Винаги готов за късно хапване, неочаквани планове и още един stop в KFC.';
+
+      }
+
+      document.getElementById('resultTitle').innerText = title;
+
+      document.getElementById('resultMenu').innerText = menu;
+
+      document.getElementById('resultText').innerText = text;
+
+    }
+
+    function restartQuiz() {
+      location.reload();
+    }
+
+  </script>
+
+</body>
+</html>
